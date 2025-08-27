@@ -227,4 +227,25 @@ class AppMovies {
   static bool isValidLanguage(String language) {
     return supportedLanguages.contains(language);
   }
+
+  // New utility functions
+  static List<Content> getFeaturedContent(List<Content> allContent) {
+    return allContent.where((content) => content.isFeatured).toList();
+  }
+
+  static List<Content> getTrendingContent(List<Content> allContent) {
+    return allContent.where((content) => content.isTrending).toList();
+  }
+
+  static List<Content> getContentByGenre(List<Content> allContent, String genre) {
+    return allContent.where((content) => content.genres.contains(genre)).toList();
+  }
+
+  static List<Content> getContentByRating(List<Content> allContent, String rating) {
+    return allContent.where((content) => content.rating == rating).toList();
+  }
+
+  static List<Content> getContentByYear(List<Content> allContent, int year) {
+    return allContent.where((content) => content.releaseYear == year).toList();
+  }
 }
